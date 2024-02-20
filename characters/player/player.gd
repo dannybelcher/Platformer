@@ -1,6 +1,7 @@
 class_name Player extends CharacterBody2D
 
 @export var movement_data : PlayerMovementData
+@export var inventory: Inventory
 
 @onready var animated_sprite_2d = $AnimatedSprite2D
 @onready var coyote_jump_timer = $CoyoteJumpTimer

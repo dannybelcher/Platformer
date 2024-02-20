@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dpuvfqgm1cdnx" path="res://assets/sprites/Treasure Hunters/Pirate Treasure/Sprites/Red Potion/06.png" id="6_1uvmi"]
 [ext_resource type="Texture2D" uid="uid://da1ckk2inxvwb" path="res://assets/sprites/Treasure Hunters/Pirate Treasure/Sprites/Red Potion/07.png" id="7_2iwey"]
 [ext_resource type="PackedScene" uid="uid://ba1a4m3qv7v2q" path="res://shared/interactable/interact_area.tscn" id="8_1t115"]
-[ext_resource type="Resource" uid="uid://dq5dlsb6nwlld" path="res://inventory/items/health potion/health_potion.tres" id="9_h1fmt"]
+[ext_resource type="Resource" uid="uid://dq5dlsb6nwlld" path="res://inventory/items/health potion/HealthPotion.tres" id="9_h1fmt"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_x4wsf"]
 animations = [{
