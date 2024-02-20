@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://miu6dxgrw8gf"]
+
+[ext_resource type="Script" path="res://shared/levels/world/world.gd" id="1_lgcyq"]
+[ext_resource type="Texture2D" uid="uid://cnqks6y0sqlem" path="res://assets/sprites/Treasure Hunters/Palm Tree Island/Sprites/Background/BG Image.png" id="2_3685q"]
+[ext_resource type="Texture2D" uid="uid://bi02i43k2a856" path="res://assets/sprites/Treasure Hunters/Merchant Ship/Sprites/Water/Water/Top/4.png" id="3_fe01i"]
+[ext_resource type="Texture2D" uid="uid://cs151x7ixkppq" path="res://assets/sprites/Treasure Hunters/Merchant Ship/Sprites/Water/Water/Bottom/1.png" id="4_brg6w"]
+[ext_resource type="PackedScene" uid="uid://c8nuwpaxt2hge" path="res://characters/player/player/player.tscn" id="6_0diui"]
+[ext_resource type="PackedScene" uid="uid://dk3bdpyjfstsw" path="res://shared/levels/tilemap/tile_map.tscn" id="6_tskbs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hmgvo"]
+size = Vector2(5528, 154)
+
+[node name="LevelRoot" type="Node2D"]
+script = ExtResource("1_lgcyq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="CanvasLayer"]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground"]
+motion_scale = Vector2(2.08165e-12, 2.08165e-12)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/ParallaxLayer"]
+position = Vector2(309.5, 243.5)
+scale = Vector2(1.76823, 3.92969)
+texture = ExtResource("2_3685q")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/ParallaxLayer"]
+position = Vector2(312, 356.5)
+scale = Vector2(1.79167, 5.69531)
+texture = ExtResource("2_3685q")
+
+[node name="ParallaxBackground2" type="ParallaxBackground" parent="CanvasLayer"]
+layer = 100
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground2"]
+motion_scale = Vector2(2.08165e-12, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground2/ParallaxLayer2"]
+position = Vector2(312, 503.5)
+scale = Vector2(7.16667, 8.53125)
+texture = ExtResource("3_fe01i")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/ParallaxBackground2/ParallaxLayer2"]
+position = Vector2(312, 2780)
+scale = Vector2(7.16667, 133.75)
+texture = ExtResource("4_brg6w")
+
+[node name="Doors" type="Node" parent="."]
+
+[node name="LevelTileMap" parent="." instance=ExtResource("6_tskbs")]
+
+[node name="Player" parent="." instance=ExtResource("6_0diui")]
+
+[node name="Boundary" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundary"]
+position = Vector2(340, 1283)
+shape = SubResource("RectangleShape2D_hmgvo")
+
+[connection signal="area_entered" from="Boundary" to="." method="_on_boundary_area_entered"]

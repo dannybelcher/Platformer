@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxeqnadkdivrc"]
+
+[ext_resource type="Script" path="res://characters/enemies/enemy/enemy.gd" id="1_wmbod"]
+[ext_resource type="PackedScene" uid="uid://ce10agbmlhdoq" path="res://assets/UI/StatusBar/status_bar.tscn" id="2_5g8d3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jows6"]
+radius = 9.0
+height = 26.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_svkxu"]
+size = Vector2(16, 16)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 8
+script = ExtResource("1_wmbod")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="WorldHitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_jows6")
+
+[node name="WeaponHitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHitbox"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_svkxu")
+
+[node name="HealthBar" parent="." instance=ExtResource("2_5g8d3")]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -9.0
+offset_top = -38.0
+offset_right = 67.0
+offset_bottom = -22.0
+grow_horizontal = 2
+scale = Vector2(0.250596, -0.203625)
+stretch_margin_left = 4
+stretch_margin_top = 4
+stretch_margin_right = 4
+stretch_margin_bottom = 4
+
+[node name="GroundDetector" type="RayCast2D" parent="."]
+target_position = Vector2(0, 14)
+
+[node name="GroundDetector2" type="RayCast2D" parent="."]
+target_position = Vector2(0, 14)

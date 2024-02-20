@@ -1,0 +1,174 @@
+[gd_scene load_steps=32 format=3 uid="uid://d02x433kh61fl"]
+
+[ext_resource type="PackedScene" uid="uid://bxeqnadkdivrc" path="res://characters/enemies/enemy/enemy.tscn" id="1_qp6if"]
+[ext_resource type="Texture2D" uid="uid://e1sbgdcy4mfh" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/07-Attack/Attack 01.png" id="2_s400u"]
+[ext_resource type="Texture2D" uid="uid://b0m2r6ycg4j44" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/07-Attack/Attack 02.png" id="3_2nxv5"]
+[ext_resource type="Texture2D" uid="uid://y5x8ov8c1lrl" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/07-Attack/Attack 03.png" id="4_rnu83"]
+[ext_resource type="Texture2D" uid="uid://cpt2rnaqbewis" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/07-Attack/Attack 04.png" id="5_whecm"]
+[ext_resource type="Texture2D" uid="uid://d12weytwxam8g" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/07-Attack/Attack 05.png" id="6_bxv25"]
+[ext_resource type="Texture2D" uid="uid://cx1b0gxj4adex" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/09-Dead Hit/Dead Hit 01.png" id="7_5ined"]
+[ext_resource type="Texture2D" uid="uid://bejn4wi6777so" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/09-Dead Hit/Dead Hit 02.png" id="8_870hi"]
+[ext_resource type="Texture2D" uid="uid://cewiybxqfsfmd" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/09-Dead Hit/Dead Hit 03.png" id="9_5st5c"]
+[ext_resource type="Texture2D" uid="uid://vjh373ia43nq" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/09-Dead Hit/Dead Hit 04.png" id="10_iryb4"]
+[ext_resource type="Texture2D" uid="uid://k4asdvu831bu" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/08-Hit/Hit 01.png" id="11_bn005"]
+[ext_resource type="Texture2D" uid="uid://jgyvlxmsfqha" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/08-Hit/Hit 02.png" id="12_imkny"]
+[ext_resource type="Texture2D" uid="uid://n6oqsyemvq5r" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/08-Hit/Hit 03.png" id="13_p8fey"]
+[ext_resource type="Texture2D" uid="uid://c8y46bq7iesw0" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/08-Hit/Hit 04.png" id="14_vnrsg"]
+[ext_resource type="Texture2D" uid="uid://bwbnee5hebhkf" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/01-Idle/Idle 01.png" id="15_hse6g"]
+[ext_resource type="Texture2D" uid="uid://c60lqt386j321" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/01-Idle/Idle 02.png" id="16_gcp8b"]
+[ext_resource type="Texture2D" uid="uid://chj5x7weuu1xf" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/01-Idle/Idle 03.png" id="17_xqahw"]
+[ext_resource type="Texture2D" uid="uid://7d14jhsgv7c3" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/01-Idle/Idle 04.png" id="18_8fp2n"]
+[ext_resource type="Texture2D" uid="uid://da4rmp6glble8" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/01-Idle/Idle 05.png" id="19_kd8w1"]
+[ext_resource type="Texture2D" uid="uid://cetvw5sitcse3" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/01-Idle/Idle 06.png" id="20_iiv3h"]
+[ext_resource type="Texture2D" uid="uid://cs5qnvlknnefh" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/01-Idle/Idle 07.png" id="21_kntcg"]
+[ext_resource type="Texture2D" uid="uid://dpmietfnydywq" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/01-Idle/Idle 08.png" id="22_fvgq7"]
+[ext_resource type="Texture2D" uid="uid://bpkl3micyn5h" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/02-Run/Run 01.png" id="23_3hcxr"]
+[ext_resource type="Texture2D" uid="uid://ds1ljbsb4p1ht" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/02-Run/Run 02.png" id="24_pyx6x"]
+[ext_resource type="Texture2D" uid="uid://n5sswiohwm5r" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/02-Run/Run 03.png" id="25_igg1p"]
+[ext_resource type="Texture2D" uid="uid://draa5jrx6ysr4" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/02-Run/Run 04.png" id="26_bn44j"]
+[ext_resource type="Texture2D" uid="uid://e15nhy6xwplx" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/02-Run/Run 05.png" id="27_hbi87"]
+[ext_resource type="Texture2D" uid="uid://cyvjoobakyjtl" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Fierce Tooth/02-Run/Run 06.png" id="28_pv51a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qm27s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s400u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2nxv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rnu83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_whecm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bxv25")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_5ined")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_870hi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5st5c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_iryb4")
+}],
+"loop": false,
+"name": &"final_hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_bn005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_imkny")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_p8fey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_vnrsg")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_hse6g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_gcp8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_xqahw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_8fp2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_kd8w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_iiv3h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_kntcg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_fvgq7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_3hcxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_pyx6x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_igg1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_bn44j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_hbi87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_pv51a")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3ykp"]
+size = Vector2(14, 14)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hjqtn"]
+
+[node name="Pirate" instance=ExtResource("1_qp6if")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+position = Vector2(0, -13)
+sprite_frames = SubResource("SpriteFrames_qm27s")
+animation = &"attack"
+frame_progress = 0.0814952
+
+[node name="WorldHitbox" parent="." index="1"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_h3ykp")
+
+[node name="CollisionShape2D" parent="WeaponHitbox" index="0"]
+position = Vector2(0, -15)
+shape = SubResource("CapsuleShape2D_hjqtn")
+
+[node name="HealthBar" parent="." index="3"]
+offset_top = -30.0
+offset_bottom = -14.0
+
+[node name="GroundDetector" parent="." index="4"]
+position = Vector2(-8, -15)
+target_position = Vector2(0, 30)
+
+[node name="GroundDetector2" parent="." index="5"]
+position = Vector2(8, -15)
+target_position = Vector2(0, 30)
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

@@ -1,0 +1,32 @@
+~ start
+
+if Dialogue.has_started_star_quest == false:
+	Star: [[Hello!|Hi!|Hiya!|Howdy!]]
+	if Dialogue.has_met_star == false:
+		Star: My name is Star
+		- Nice to meet you!
+		set Dialogue.has_met_star = true
+	Star: Can you help me for a moment?
+	- Sure!
+		Star: Great!
+		Star: Someone needs to get rid of these sharks. They've been terrorizing the beach all morning. 
+		Star: Do you think you can help?
+		- Yes
+			Star: Thank you! Come speak to me when you're done
+			set Dialogue.has_started_star_quest = true
+		- No
+			Star: Aww, okay...
+			=> END
+	- Sorry, I'm too busy right now
+		Star: Aww, okay...
+		=> END
+else if Dialogue.has_started_star_quest and not Dialogue.has_finished_star_quest:
+	Star: Are you done clearing out those sharks yet? It looks like there's some left
+	=> END
+else if Dialogue.has_finished_star_quest:
+	Star: [[Hi|Hiya|Howdy]] again!
+	Star: Thank you for helping me clear out those sharks!
+	Star: Would you like to check out my store?
+	- Yes => start
+	- No
+=> END

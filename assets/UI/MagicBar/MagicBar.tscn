@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://doofhf8j0rcfy"]
+
+[ext_resource type="Script" path="res://assets/UI/MagicBar/MagicBar.gd" id="1_xo41q"]
+[ext_resource type="Texture2D" uid="uid://duqxroroho1vn" path="res://assets/UI/MagicBar/sprites/mana-full.png" id="2_d41hh"]
+
+[node name="MagicBar" type="Control" node_paths=PackedStringArray("magics")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xo41q")
+magics = NodePath("Magic")
+
+[node name="Node2D" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Magic" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_d41hh")
+hframes = 5

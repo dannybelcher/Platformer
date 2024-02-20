@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dy5coabufdtyt"]
+
+[ext_resource type="Script" path="res://assets/UI/HeartBar/HeartBar.gd" id="1_7u47g"]
+[ext_resource type="Texture2D" uid="uid://50hnm2l0aij2" path="res://assets/UI/HeartBar/sprites/heart-full.png" id="2_6ykps"]
+
+[node name="HeartBar" type="Control" node_paths=PackedStringArray("hearts")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7u47g")
+hearts = NodePath("Heart")
+
+[node name="Node2D" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Heart" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_6ykps")
+hframes = 5
