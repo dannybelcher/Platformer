@@ -11,14 +11,14 @@ config_version=5
 [application]
 
 config/name="Platformer"
-run/main_scene="res://shared/levels/level_one/level_one.tscn"
+run/main_scene="res://levels/level_one/level_one.tscn"
 config/features=PackedStringArray("4.2", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://sprites/heartbeast/icon.svg"
 
 [autoload]
 
-Global="*res://shared/global.gd"
+Global="*res://shared/global/global.gd"
 PlayerStats="*res://shared/stats/player stats/PlayerStats.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 Dialogue="*res://shared/dialogue/dialogue.gd"
@@ -41,9 +41,9 @@ folder_colors={
 "res://addons/": "gray",
 "res://assets/": "gray",
 "res://characters/": "teal",
+"res://objects/": "orange",
 "res://shared/": "blue",
-"res://shared/dialogue/": "blue",
-"res://shared/objects/": "orange"
+"res://shared/dialogue/": "blue"
 }
 
 [input]

@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://crq37faxjeoev"]
+
+[ext_resource type="PackedScene" uid="uid://bocos5yxxs2qs" path="res://objects/weapons/projectiles/projectile/projectile.tscn" id="1_3hskh"]
+[ext_resource type="Texture2D" uid="uid://bkjemdq0n3ns8" path="res://objects/weapons/projectiles/sword/sprites/Sword/22-Sword Spinning/Sword Spinning 01.png" id="2_y37pf"]
+[ext_resource type="Texture2D" uid="uid://djgad50u68g18" path="res://objects/weapons/projectiles/sword/sprites/Sword/22-Sword Spinning/Sword Spinning 02.png" id="3_bckfl"]
+[ext_resource type="Texture2D" uid="uid://bahqxhd7ahthm" path="res://objects/weapons/projectiles/sword/sprites/Sword/22-Sword Spinning/Sword Spinning 03.png" id="4_gg5xc"]
+[ext_resource type="Texture2D" uid="uid://cvdkwlhplxycq" path="res://objects/weapons/projectiles/sword/sprites/Sword/22-Sword Spinning/Sword Spinning 04.png" id="5_qpxwj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dqejk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_y37pf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bckfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gg5xc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qpxwj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Sword" instance=ExtResource("1_3hskh")]
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+sprite_frames = SubResource("SpriteFrames_dqejk")
