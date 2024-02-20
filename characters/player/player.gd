@@ -162,7 +162,7 @@ func interact():
 	if all_interactions:
 		is_interacting = true;
 		var curr_interaction = all_interactions[0]
-		await curr_interaction.interact()
+		await curr_interaction.interact(inventory)
 		is_interacting = false;
 
 #ANIMATION

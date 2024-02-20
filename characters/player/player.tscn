@@ -1,8 +1,9 @@
-[gd_scene load_steps=45 format=3 uid="uid://c8nuwpaxt2hge"]
+[gd_scene load_steps=46 format=3 uid="uid://c8nuwpaxt2hge"]
 
 [ext_resource type="Script" path="res://characters/player/player.gd" id="1_dnxp7"]
 [ext_resource type="Resource" uid="uid://c71lm5si61u4p" path="res://characters/player/resources/player movement/DefaultMovementData.tres" id="2_mxc8t"]
 [ext_resource type="Texture2D" uid="uid://doxfkydld6hdh" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 01.png" id="3_p82l6"]
+[ext_resource type="Resource" uid="uid://c8iwnwd81tjto" path="res://inventory/inventories/player/PlayerInventory.tres" id="3_rhy4q"]
 [ext_resource type="Texture2D" uid="uid://c2qb1juqxm21d" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 02.png" id="4_dgvst"]
 [ext_resource type="Texture2D" uid="uid://ck6jtumwq61jv" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 03.png" id="5_dibcn"]
 [ext_resource type="Texture2D" uid="uid://48b5bl1g8wer" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 04.png" id="6_qt7ui"]
@@ -211,6 +212,7 @@ floor_constant_speed = true
 floor_snap_length = 3.0
 script = ExtResource("1_dnxp7")
 movement_data = ExtResource("2_mxc8t")
+inventory = ExtResource("3_rhy4q")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 y_sort_enabled = true

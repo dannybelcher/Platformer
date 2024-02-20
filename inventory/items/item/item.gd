@@ -3,4 +3,5 @@ extends Resource
 
 @export var name = ""
 @export var type = ""
-@export var max_stack = ""
+@export var max_stack = 16
+@export var current_stack = 0

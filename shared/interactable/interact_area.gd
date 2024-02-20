@@ -28,7 +28,7 @@ func enter():
 func exit():
 	label.text = ""
 	
-func interact():
+func interact(inventory):
 	match interact_type:
 			"print_text": 
 				print(interact_value)
@@ -39,4 +39,5 @@ func interact():
 				Global.door_name = connecting_door_name
 				get_tree().change_scene_to_file(next_scene)
 			"item": 
-				print(item.type, item.name)
+				inventory.add(item, 1)
+				
