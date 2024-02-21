@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://miu6dxgrw8gf" path="res://levels/world/world.tscn" id="1_ypwfj"]
 [ext_resource type="PackedScene" uid="uid://dksco0mwrlvd8" path="res://objects/door/door.tscn" id="2_w5ovr"]
 [ext_resource type="PackedScene" uid="uid://d02x433kh61fl" path="res://characters/enemies/pirate/pirate.tscn" id="3_d7jcj"]
-[ext_resource type="PackedScene" uid="uid://oj6mrrtjvc5g" path="res://inventory/ground pickups/health potion/health_potion.tscn" id="5_k67um"]
+[ext_resource type="PackedScene" uid="uid://oj6mrrtjvc5g" path="res://inventory/ground loot/health potion/health_potion.tscn" id="5_k67um"]
 [ext_resource type="PackedScene" uid="uid://frbxifqquyri" path="res://characters/NPCs/shopkeeper/shop_keeper.tscn" id="5_v2n5w"]
 
 [node name="LevelRoot" instance=ExtResource("1_ypwfj")]
