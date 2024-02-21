@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dq5dlsb6nwlld"]
+
+[ext_resource type="Script" path="res://inventory/items/item/item.gd" id="1_1xts0"]
+[ext_resource type="Texture2D" uid="uid://dpuvfqgm1cdnx" path="res://inventory/sprites/Sprites/Red Potion/06.png" id="2_qtfir"]
+
+[resource]
+script = ExtResource("1_1xts0")
+name = "Health Potion"
+texture = ExtResource("2_qtfir")

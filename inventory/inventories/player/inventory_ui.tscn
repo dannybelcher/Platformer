@@ -1,0 +1,108 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjn8kb3rp3q4d"]
+
+[ext_resource type="Script" path="res://inventory/inventories/player/inventory_ui.gd" id="1_vjp7c"]
+[ext_resource type="Texture2D" uid="uid://odspvjcbo6g3" path="res://assets/sprites/Treasure Hunters/Wood and Paper UI/Sprites/Inventory/16.png" id="2_kh3pl"]
+[ext_resource type="PackedScene" uid="uid://3g73alfqxftc" path="res://inventory_ui_slot.tscn" id="3_scv4q"]
+
+[node name="Inventory_UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vjp7c")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -88.0
+offset_right = 112.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kh3pl")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -76.0
+offset_right = 102.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 4
+
+[node name="Inventory_UI_Slot" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot2" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot3" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot4" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot5" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot6" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot7" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot8" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot9" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot10" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot11" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="Inventory_UI_Slot12" parent="NinePatchRect/GridContainer" instance=ExtResource("3_scv4q")]
+layout_mode = 2
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 128.0
+offset_right = 374.0
+offset_bottom = 167.0
+texture = ExtResource("2_kh3pl")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="CenterContainer" type="CenterContainer" parent="NinePatchRect2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="NinePatchRect2/CenterContainer"]
+layout_mode = 2
+text = "Inventory"

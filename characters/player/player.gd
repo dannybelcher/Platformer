@@ -7,11 +7,6 @@ class_name Player extends CharacterBody2D
 @onready var coyote_jump_timer = $CoyoteJumpTimer
 @onready var starting_position = global_position
 @onready var weapon_hitbox = $WeaponHitbox
-@onready var health = $CanvasLayer/StatusBars/Health
-@onready var mana = $CanvasLayer/StatusBars/Mana
-
-
-
 @onready var all_interactions = []
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -24,10 +19,6 @@ var is_interacting = false
 var current_projectile = null
 
 const secondary_jump_power = 0.8
-
-func _ready():
-	health.value = (PlayerStats.current_health / PlayerStats.max_health) * 100
-	mana.value = (PlayerStats.current_mana / PlayerStats.max_mana) * 100
 		
 func _physics_process(delta):
 	if(PlayerStats.current_health <= 0):
@@ -142,7 +133,7 @@ func hit(damage):
 	if !is_hit:
 		is_hit = true
 		animated_sprite_2d.play("hit")
-		PlayerStats.update_health(health, damage)
+		PlayerStats.update_health(damage)
 
 
 

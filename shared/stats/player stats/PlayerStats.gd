@@ -19,7 +19,7 @@ func _process(delta):
 	if Input.is_action_just_pressed("actionRight"):
 		current_projectile = load("res://objects/weapons/projectiles/fireball/fireball.tscn")
 		
-func update_health(health_bar, damage):
+func update_health(damage):
 	current_health -= damage
 
 func add(stat, amount):
