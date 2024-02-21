@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dhq0nttvbkexe" path="res://characters/NPCs/NPC/npc.tscn" id="1_a80x0"]
 [ext_resource type="Texture2D" uid="uid://dl2mw1l8hui3w" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 01.png" id="2_o7156"]
+[ext_resource type="Resource" uid="uid://dbs4y2sgtvwj8" path="res://characters/NPCs/resources/shopkeeper.tres" id="2_p4wpo"]
 [ext_resource type="Texture2D" uid="uid://6t6yj4nw6m11" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 02.png" id="3_6s7cg"]
 [ext_resource type="Texture2D" uid="uid://c8txtm88l01hr" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 03.png" id="4_jnclq"]
 [ext_resource type="Texture2D" uid="uid://bxw4hw167wmyr" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 04.png" id="5_jnn0w"]
@@ -9,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://by2ur101ub4dr" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 06.png" id="7_snt73"]
 [ext_resource type="Texture2D" uid="uid://byjrvyeyjsrdi" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 07.png" id="8_ulv5r"]
 [ext_resource type="Texture2D" uid="uid://cumjbvfs7ecdl" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 08.png" id="9_b4wl3"]
-[ext_resource type="Resource" uid="uid://pw5mxpolpkuo" path="res://shared/dialogue/main.dialogue" id="10_msjaw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pi2kx"]
 animations = [{
@@ -48,6 +48,7 @@ radius = 16.1245
 
 [node name="ShopKeeper" instance=ExtResource("1_a80x0")]
 collision_layer = 0
+data = ExtResource("2_p4wpo")
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 position = Vector2(-1, -14)
@@ -61,8 +62,9 @@ position = Vector2(0, -7)
 position = Vector2(0, -38)
 interact_label = "Talk"
 interact_type = "dialogue"
-dialogue_script = ExtResource("10_msjaw")
 
 [node name="CollisionShape2D2" parent="InteractArea" index="2"]
 position = Vector2(0, 28)
 shape = SubResource("CircleShape2D_n7uk2")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

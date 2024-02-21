@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=3 format=3 uid="uid://dbs4y2sgtvwj8"]
+
+[ext_resource type="Script" path="res://characters/NPCs/resources/NPCData.gd" id="1_3mkr8"]
+[ext_resource type="Resource" uid="uid://pw5mxpolpkuo" path="res://shared/dialogue/main.dialogue" id="1_kn3ha"]
+
+[resource]
+script = ExtResource("1_3mkr8")
+relationship_level = 50
+type = 0
+faction = 0
+dialogue_script = ExtResource("1_kn3ha")
