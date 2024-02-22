@@ -5,10 +5,11 @@ extends Panel
 
 func update(slot: InventorySlot):
 	print(0)
-	if !slot:
+	if slot.item == null:
 		item_display.visible = false
 		label.visible = false
 	else:
 		item_display.visible = true
+		item_display.texture = slot.item.texture
 		label.visible = true
 		label.text = str(slot.current_amount)
