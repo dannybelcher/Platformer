@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://s1stm34agril"]
+
+[ext_resource type="Script" path="res://inventory/items/item/item.gd" id="1_047np"]
+[ext_resource type="Texture2D" uid="uid://dpuvfqgm1cdnx" path="res://inventory/sprites/Sprites/Red Potion/06.png" id="2_s8a6d"]
+
+[resource]
+script = ExtResource("1_047np")
+name = "Health Potion"
+description = "A basic health potion"
+stack_size = 0
+texture = ExtResource("2_s8a6d")
+item_type = "consumable"
+attack = 0
+add_health = 1
+add_mana = 0
+add_stamina = 0

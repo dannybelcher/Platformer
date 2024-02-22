@@ -6,4 +6,11 @@
 [resource]
 script = ExtResource("1_1xts0")
 name = "Health Potion"
+description = "A basic health potion"
+stack_size = 0
 texture = ExtResource("2_qtfir")
+item_type = "consumable"
+attack = 0
+add_health = 1
+add_mana = 0
+add_stamina = 0

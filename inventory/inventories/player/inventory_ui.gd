@@ -12,7 +12,6 @@ func _ready():
 	is_open = false
 
 func update_slots():
-	print(1)
 	for i in range(min(inventory.slots.size(), slots.size())):
 		slots[i].update(inventory.slots[i])
 	

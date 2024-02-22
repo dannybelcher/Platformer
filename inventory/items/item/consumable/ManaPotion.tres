@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dp3ocni2v5sr4"]
+
+[ext_resource type="Script" path="res://inventory/items/item/item.gd" id="1_cveky"]
+[ext_resource type="Texture2D" uid="uid://dvt5dt5aakuc" path="res://inventory/sprites/Sprites/Blue Potion/03.png" id="2_0pq41"]
+
+[resource]
+script = ExtResource("1_cveky")
+name = "Mana Potion"
+description = "A basic manapotion"
+stack_size = 0
+texture = ExtResource("2_0pq41")
+item_type = "consumable"
+attack = 0
+add_health = 0
+add_mana = 1
+add_stamina = 0

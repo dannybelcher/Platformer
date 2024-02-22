@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://3g73alfqxftc" path="res://inventory_ui_slot.tscn" id="3_scv4q"]
 
 [node name="Inventory_UI" type="Control"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

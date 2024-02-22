@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dqdhrc732hm7i"]
+
+[ext_resource type="Script" path="res://inventory/items/item/item.gd" id="1_apn8e"]
+[ext_resource type="Texture2D" uid="uid://df68mawcsxixp" path="res://inventory/sprites/Sprites/Green Bottle/03.png" id="2_jk2vc"]
+
+[resource]
+script = ExtResource("1_apn8e")
+name = "Stamina Potion"
+description = "A basic stamina potion"
+stack_size = 0
+texture = ExtResource("2_jk2vc")
+item_type = "consumable"
+attack = 0
+add_health = 0
+add_mana = 0
+add_stamina = 1

@@ -3,54 +3,54 @@
 [ext_resource type="Script" path="res://inventory/inventory.gd" id="1_cwj8f"]
 [ext_resource type="Script" path="res://inventory_slot.gd" id="1_utxsc"]
 
-[sub_resource type="Resource" id="Resource_8b83m"]
+[sub_resource type="Resource" id="Resource_53dpt"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_xu1is"]
+[sub_resource type="Resource" id="Resource_sp0ky"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_pc0lr"]
+[sub_resource type="Resource" id="Resource_65mp4"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_km2v4"]
+[sub_resource type="Resource" id="Resource_nsb68"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_7qkr8"]
+[sub_resource type="Resource" id="Resource_it08c"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_8sqlu"]
+[sub_resource type="Resource" id="Resource_4kev1"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_5s4bf"]
+[sub_resource type="Resource" id="Resource_ayleu"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_sbxli"]
+[sub_resource type="Resource" id="Resource_m3gma"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_ete5y"]
+[sub_resource type="Resource" id="Resource_fxtuu"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_jphqh"]
+[sub_resource type="Resource" id="Resource_y27ym"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_0od6a"]
+[sub_resource type="Resource" id="Resource_747bm"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
-[sub_resource type="Resource" id="Resource_pricp"]
+[sub_resource type="Resource" id="Resource_r0p3a"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
 [resource]
 script = ExtResource("1_cwj8f")
-slots = Array[ExtResource("1_utxsc")]([SubResource("Resource_8b83m"), SubResource("Resource_xu1is"), SubResource("Resource_pc0lr"), SubResource("Resource_km2v4"), SubResource("Resource_7qkr8"), SubResource("Resource_8sqlu"), SubResource("Resource_5s4bf"), SubResource("Resource_sbxli"), SubResource("Resource_ete5y"), SubResource("Resource_jphqh"), SubResource("Resource_0od6a"), SubResource("Resource_pricp")])
+slots = Array[ExtResource("1_utxsc")]([SubResource("Resource_53dpt"), SubResource("Resource_sp0ky"), SubResource("Resource_65mp4"), SubResource("Resource_nsb68"), SubResource("Resource_it08c"), SubResource("Resource_4kev1"), SubResource("Resource_ayleu"), SubResource("Resource_m3gma"), SubResource("Resource_fxtuu"), SubResource("Resource_y27ym"), SubResource("Resource_747bm"), SubResource("Resource_r0p3a")])

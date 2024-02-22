@@ -10,6 +10,8 @@ extends Node
 @export var current_stamina = 5.0
 
 @export var melee_damage = 1
+@export var ranged_damage = 1
+
 @export var current_projectile: PackedScene = load("res://objects/weapons/projectiles/sword/sword.tscn")
 @export var weapon_hitbox: PackedScene = load("res://objects/weapons/weapon_hitbox.tscn")
 
@@ -28,3 +30,11 @@ func add(stat, amount):
 			current_health += amount
 			if current_health > max_health:
 				current_health = max_health
+		"mana":			
+			current_mana += amount
+			if current_mana > max_mana:
+				current_mana = max_mana
+		"stamina":			
+			current_stamina += amount
+			if current_stamina > max_stamina:
+				current_stamina = max_stamina
