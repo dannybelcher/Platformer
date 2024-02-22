@@ -36,6 +36,5 @@ func interact(inventory):
 				Global.door_name = connecting_door_name
 				get_tree().change_scene_to_file(next_scene)
 			"item": 
-				inventory.add(item, 1)
-				#queue_free()
+				inventory.insert(item)
 				

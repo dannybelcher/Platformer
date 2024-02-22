@@ -22,6 +22,7 @@ Global="*res://shared/global/global.gd"
 PlayerStats="*res://shared/stats/player stats/PlayerStats.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 Dialogue="*res://shared/dialogue/dialogue.gd"
+PlayerInventory="*res://inventory/inventories/player/PlayerInventory.tres"
 
 [display]
 

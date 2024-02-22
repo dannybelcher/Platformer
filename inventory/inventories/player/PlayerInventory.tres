@@ -1,56 +1,12 @@
-[gd_resource type="Resource" script_class="Inventory" load_steps=15 format=3 uid="uid://c8iwnwd81tjto"]
+[gd_resource type="Resource" script_class="Inventory" load_steps=4 format=3 uid="uid://c8iwnwd81tjto"]
 
 [ext_resource type="Script" path="res://inventory/inventory.gd" id="1_cwj8f"]
 [ext_resource type="Script" path="res://inventory_slot.gd" id="1_utxsc"]
 
-[sub_resource type="Resource" id="Resource_b771r"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_v2rm3"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_qvivl"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_7r3vs"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_ykatl"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_t3s0d"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_up2ew"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_0miso"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_uchud"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_qsmno"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_s6mi3"]
-script = ExtResource("1_utxsc")
-current_amount = 0
-
-[sub_resource type="Resource" id="Resource_r13qh"]
+[sub_resource type="Resource" id="Resource_x0wx8"]
 script = ExtResource("1_utxsc")
 current_amount = 0
 
 [resource]
 script = ExtResource("1_cwj8f")
-items = Array[ExtResource("1_utxsc")]([SubResource("Resource_b771r"), SubResource("Resource_v2rm3"), SubResource("Resource_qvivl"), SubResource("Resource_7r3vs"), SubResource("Resource_ykatl"), SubResource("Resource_t3s0d"), SubResource("Resource_up2ew"), SubResource("Resource_0miso"), SubResource("Resource_uchud"), SubResource("Resource_qsmno"), SubResource("Resource_s6mi3"), SubResource("Resource_r13qh")])
+slots = Array[ExtResource("1_utxsc")]([SubResource("Resource_x0wx8")])
