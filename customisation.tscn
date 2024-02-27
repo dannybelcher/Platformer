@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://drvi6v2lxxog4"]
+
+[ext_resource type="PackedScene" uid="uid://h2va1xl1ur5f" path="res://character.tscn" id="1_4w1w5"]
+[ext_resource type="PackedScene" uid="uid://cwjda007t6b1q" path="res://character_customise.tscn" id="2_lqa6t"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Character" parent="." instance=ExtResource("1_4w1w5")]
+position = Vector2(0, 56)
+
+[node name="CharacterCustomise" parent="." node_paths=PackedStringArray("char") instance=ExtResource("2_lqa6t")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 8.0
+offset_top = 340.0
+offset_right = 8.0
+offset_bottom = 340.0
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 0
+char = NodePath("../Character")

@@ -462,12 +462,3 @@ centered = false
 hframes = 4
 vframes = 15
 frame = 12
-
-[node name="Button" type="Button" parent="."]
-offset_left = 218.0
-offset_top = 334.0
-offset_right = 412.0
-offset_bottom = 415.0
-text = "Randomize"
-
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
