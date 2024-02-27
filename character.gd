@@ -13,8 +13,8 @@ extends CharacterBody2D
 @onready var bracers = $Bracers
 @onready var shield = $Shield
 @onready var weapon = $Weapon
-	
-@export_enum(
+
+var character_types = [
 "DarkElf",
 "Demigod",
 "Elf",
@@ -30,10 +30,9 @@ extends CharacterBody2D
 "Vampire",
 "Werewolf",
 "ZombieA",
-"ZombieB",
-) var character_type: String = "Human"
+"ZombieB"]
 
-@export_enum(
+var hair_types = [
 "None",
 "res://character sprites/Hair/Hair1.png",
 "res://character sprites/Hair/Hair2.png",
@@ -50,18 +49,18 @@ extends CharacterBody2D
 "res://character sprites/Hair/Hair13.png",
 "res://character sprites/Hair/Hair14.png",
 "res://character sprites/Hair/Hair15.png",
-) var hair_type: String = "None"
+]
 
-@export_enum(
+var back_types = [
 "None",
 "res://character sprites/Back/BackSword.png",
 "res://character sprites/Back/Cape.png",
 "res://character sprites/Back/LargeBackpack.png",
 "res://character sprites/Back/LeatherQuiver.png",
 "res://character sprites/Back/SmallBackpack.png"
-) var back_type: String = "None"
+] 
 
-@export_enum(
+var armor_types =[
 "None",
 "res://character sprites/Armor/ArcherTunic.png",
 "res://character sprites/Armor/BanditTunic.png",
@@ -98,9 +97,9 @@ extends CharacterBody2D
 "res://character sprites/Armor/Samurai.png",
 "res://character sprites/Armor/ThiefTunic.png",
 "res://character sprites/Armor/TravelerTunic.png",
-	) var armor_type: String = "None"
+]
 
-@export_enum(
+var mask_types = [
 "None",
 "res://character sprites/Mask/AnimeMask.png",
 "res://character sprites/Mask/BanditMask.png",
@@ -110,9 +109,9 @@ extends CharacterBody2D
 "res://character sprites/Mask/IronMask.png",
 "res://character sprites/Mask/Shadow.png",
 "res://character sprites/Mask/SuperMask.png",
-) var mask_type: String = "None"
+]
 
-@export_enum(
+var helmet_types = [
 "None",
 "res://character sprites/Helmet/ArcherHood.png",
 "res://character sprites/Helmet/BanditBandana.png",
@@ -144,9 +143,9 @@ extends CharacterBody2D
 "res://character sprites/Helmet/SamuraiHelmet.png",
 "res://character sprites/Helmet/ThiefHood.png",
 "res://character sprites/Helmet/VikingHelmet.png",
-) var helmet_type: String = "None"
+]
 
-@export_enum(
+var bracers_types = [
 "None",
 "res://character sprites/Bracers/ArcherTunic.png",
 "res://character sprites/Bracers/BlueKnight.png",
@@ -174,9 +173,9 @@ extends CharacterBody2D
 "res://character sprites/Bracers/PirateRobe.png",
 "res://character sprites/Bracers/Samurai.png",
 "res://character sprites/Bracers/ThiefTunic.png",
-) var bracers_type: String = "None"
+]
 
-@export_enum(
+var weapon_types = [
 "None",
 "res://character sprites/Weapon/AmurWand.png",
 "res://character sprites/Weapon/ArchStaff.png",
@@ -269,10 +268,9 @@ extends CharacterBody2D
 "res://character sprites/Weapon/WaterWand.png",
 "res://character sprites/Weapon/WideDagger.png",
 "res://character sprites/Weapon/WoodcutterAxe.png",
-) var weapon_type: String = "None"
+]
 
-
-@export_enum(
+var shield_types = [
 "None",
 "res://character sprites/Shield/AncientGreatShield.png",
 "res://character sprites/Shield/BlueShield.png",
@@ -288,7 +286,17 @@ extends CharacterBody2D
 "res://character sprites/Shield/SteelShield.png",
 "res://character sprites/Shield/TowerShield.png",
 "res://character sprites/Shield/WoodenBuckler.png",
-) var shield_type: String = "None"
+]
+
+var character_type: String = "Human"
+var hair_type: String = "None"
+var back_type: String = "None"
+var armor_type: String = "None"
+var mask_type: String = "None"
+var helmet_type: String = "None"
+var bracers_type: String = "None"
+var weapon_type: String = "None"
+var shield_type: String = "None"
 
 func _ready():
 	set_character_type(character_type)
@@ -324,3 +332,10 @@ func set_shield_type(t):
 	shield.texture = load(t)
 func set_weapon_type(t):
 	weapon.texture = load(t)
+
+
+func _on_button_pressed():
+	set_character_type(character_types.pick_random())
+	set_armor_type(armor_types.pick_random())
+	set_weapon_type(weapon_types.pick_random())
+	
