@@ -7,6 +7,11 @@
 
 [node name="Character" parent="." instance=ExtResource("1_4w1w5")]
 position = Vector2(0, 56)
+back_type = "res://character sprites/Back/LargeBackpack.png"
+armor_type = "res://character sprites/Armor/Chief.png"
+mask_type = "res://character sprites/Mask/BlackMask.png"
+weapon_type = "res://character sprites/Weapon/Broadsword.png"
+shield_type = "res://character sprites/Shield/GuardianShield.png"
 
 [node name="CharacterCustomise" parent="." node_paths=PackedStringArray("char") instance=ExtResource("2_lqa6t")]
 anchors_preset = 0
