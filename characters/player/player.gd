@@ -173,10 +173,10 @@ func update_animation(input_axis):
 			character.animation_player.play("walk")
 		else: 
 			animated_sprite_2d.play("idle")
-			character.animation_player.play("walk")
+			character.animation_player.play("idle")
 		if not is_on_floor():
 			animated_sprite_2d.play("jump")
-			character.animation_player.play("climb")
+			character.animation_player.play("jump")
 
 func _on_animated_sprite_2d_animation_finished():
 	if animated_sprite_2d.get_animation() == "final_hit":
