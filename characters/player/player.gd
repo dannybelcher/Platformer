@@ -93,10 +93,10 @@ func rangedAttack():
 
 func melee():
 	if(not has_hit): 
-		if animated_sprite_2d.flip_h:
-			weapon_hitbox.position.x = -16
+		if character.sprites.get_children()[0].flip_h:
+			weapon_hitbox.position.x = -12
 		else:
-			weapon_hitbox.position.x = 16
+			weapon_hitbox.position.x = 12
 		
 		var overlapping_areas = weapon_hitbox.get_overlapping_areas()
 		
@@ -111,7 +111,7 @@ func fire():
 		current_projectile.find_child("Area2D").set_collision_mask_value(2, false)
 		current_projectile.position.x = position.x + 2.0
 		current_projectile.position.y = position.y - 10.0
-		if animated_sprite_2d.flip_h:
+		if character.sprites.get_children()[0].flip_h:
 			current_projectile.direction = -1
 		else:
 			current_projectile.direction = 1
@@ -161,21 +161,21 @@ func interact():
 ###########################################
 func update_animation(input_axis):
 	if input_axis != 0:
-		animated_sprite_2d.flip_h = (input_axis < 0)
+		#animated_sprite_2d.flip_h = (input_axis < 0)
 		for sprite in character.sprites.get_children():
 			sprite.flip_h = (input_axis < 0)
 	if !attacking and !shooting and !is_hit:
 		if input_axis != 0:
-			animated_sprite_2d.flip_h = (input_axis < 0)
+			#animated_sprite_2d.flip_h = (input_axis < 0)
 			for sprite in character.sprites.get_children():
 				sprite.flip_h = (input_axis < 0)
-			animated_sprite_2d.play("run")
+			#animated_sprite_2d.play("run")
 			character.animation_player.play("walk")
 		else: 
-			animated_sprite_2d.play("idle")
+			#animated_sprite_2d.play("idle")
 			character.animation_player.play("idle")
 		if not is_on_floor():
-			animated_sprite_2d.play("jump")
+			#animated_sprite_2d.play("jump")
 			character.animation_player.play("jump")
 
 func _on_animated_sprite_2d_animation_finished():

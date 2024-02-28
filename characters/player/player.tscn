@@ -195,9 +195,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cpgg8"]
 size = Vector2(14, 14)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ynvyy"]
-radius = 11.0
-height = 28.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_nxscp"]
+radius = 8.24621
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fq20o"]
 
@@ -214,6 +213,11 @@ floor_snap_length = 3.0
 script = ExtResource("1_dnxp7")
 movement_data = ExtResource("2_mxc8t")
 inventory = ExtResource("3_rhy4q")
+
+[node name="Character" parent="." instance=ExtResource("4_kltde")]
+hair_type = "res://character sprites/Hair/Hair1.png"
+armor_type = "res://character sprites/Armor/FarmerClothes.png"
+weapon_type = "res://character sprites/Weapon/Dagger.png"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 visible = false
@@ -234,8 +238,8 @@ collision_layer = 2
 collision_mask = 8
 
 [node name="CollisionShape" type="CollisionShape2D" parent="DamageHitbox"]
-position = Vector2(0, -14)
-shape = SubResource("CapsuleShape2D_ynvyy")
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_nxscp")
 
 [node name="InteractionHitbox" type="Area2D" parent="."]
 collision_layer = 2
@@ -247,7 +251,7 @@ position = Vector2(0, -10)
 shape = SubResource("CircleShape2D_fq20o")
 
 [node name="WeaponHitbox" type="Area2D" parent="."]
-position = Vector2(20, -8)
+position = Vector2(12, -8)
 collision_layer = 0
 collision_mask = 8
 
@@ -297,10 +301,6 @@ offset_left = -200.0
 offset_top = 144.0
 offset_right = -200.0
 offset_bottom = 144.0
-
-[node name="Character" parent="." instance=ExtResource("4_kltde")]
-collision_layer = 0
-collision_mask = 0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]

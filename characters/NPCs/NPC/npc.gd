@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-@onready var animated_sprite_2d = $AnimatedSprite2D
 @export var data: NPCData
+@onready var character = $Character
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
@@ -13,4 +13,4 @@ func _physics_process(delta):
 	move_and_slide()
 
 func update_animation():
-	animated_sprite_2d.play("idle")
+	character.animation_player.play("idle")

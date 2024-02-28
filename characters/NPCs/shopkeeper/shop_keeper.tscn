@@ -1,47 +1,7 @@
-[gd_scene load_steps=13 format=3 uid="uid://frbxifqquyri"]
+[gd_scene load_steps=4 format=3 uid="uid://frbxifqquyri"]
 
 [ext_resource type="PackedScene" uid="uid://dhq0nttvbkexe" path="res://characters/NPCs/NPC/npc.tscn" id="1_a80x0"]
-[ext_resource type="Texture2D" uid="uid://dl2mw1l8hui3w" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 01.png" id="2_o7156"]
 [ext_resource type="Resource" uid="uid://dbs4y2sgtvwj8" path="res://characters/NPCs/resources/shopkeeper.tres" id="2_p4wpo"]
-[ext_resource type="Texture2D" uid="uid://6t6yj4nw6m11" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 02.png" id="3_6s7cg"]
-[ext_resource type="Texture2D" uid="uid://c8txtm88l01hr" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 03.png" id="4_jnclq"]
-[ext_resource type="Texture2D" uid="uid://bxw4hw167wmyr" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 04.png" id="5_jnn0w"]
-[ext_resource type="Texture2D" uid="uid://dwt86ty27ixyo" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 05.png" id="6_me638"]
-[ext_resource type="Texture2D" uid="uid://by2ur101ub4dr" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 06.png" id="7_snt73"]
-[ext_resource type="Texture2D" uid="uid://byjrvyeyjsrdi" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 07.png" id="8_ulv5r"]
-[ext_resource type="Texture2D" uid="uid://cumjbvfs7ecdl" path="res://characters/enemies/sprites/The Crusty Crew/Sprites/Pink Star/01-Idle/Idle 08.png" id="9_b4wl3"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_pi2kx"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_o7156")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_6s7cg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_jnclq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_jnn0w")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_me638")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_snt73")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_ulv5r")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_b4wl3")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n7uk2"]
 radius = 16.1245
@@ -50,10 +10,10 @@ radius = 16.1245
 collision_layer = 0
 data = ExtResource("2_p4wpo")
 
-[node name="AnimatedSprite2D" parent="." index="0"]
-position = Vector2(-1, -14)
-sprite_frames = SubResource("SpriteFrames_pi2kx")
-animation = &"idle"
+[node name="Character" parent="." index="0"]
+hair_type = "res://character sprites/Hair/Hair6.png"
+back_type = "res://character sprites/Back/LargeBackpack.png"
+armor_type = "res://character sprites/Armor/Overalls.png"
 
 [node name="WorldHitbox" parent="." index="1"]
 position = Vector2(0, -7)

@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends Node2D
 class_name Character
 
 @onready var shield = $sprites/Shield
@@ -36,7 +36,7 @@ class_name Character
 "ZombieA",
 "ZombieB",
 ) var character_type: String = "Human"
-
+ 
 @export_enum(
 "None",
 "res://character sprites/Hair/Hair1.png",

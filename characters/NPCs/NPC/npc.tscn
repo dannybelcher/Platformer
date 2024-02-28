@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://dhq0nttvbkexe"]
+[gd_scene load_steps=6 format=3 uid="uid://dhq0nttvbkexe"]
 
 [ext_resource type="Script" path="res://characters/NPCs/NPC/npc.gd" id="1_yedui"]
+[ext_resource type="PackedScene" uid="uid://h2va1xl1ur5f" path="res://character.tscn" id="2_2q4dp"]
 [ext_resource type="PackedScene" uid="uid://ba1a4m3qv7v2q" path="res://shared/interactable/interact_area.tscn" id="2_y2pex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jnx3"]
@@ -11,7 +12,8 @@ size = Vector2(14, 14)
 [node name="NPC" type="CharacterBody2D"]
 script = ExtResource("1_yedui")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Character" parent="." instance=ExtResource("2_2q4dp")]
+position = Vector2(2.08165e-12, -0.5)
 
 [node name="WorldHitbox" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_3jnx3")
