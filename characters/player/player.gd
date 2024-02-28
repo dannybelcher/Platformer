@@ -8,6 +8,7 @@ class_name Player extends CharacterBody2D
 @onready var starting_position = global_position
 @onready var weapon_hitbox = $WeaponHitbox
 @onready var all_interactions = []
+@onready var character = $Character
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var attacking = false
@@ -161,14 +162,21 @@ func interact():
 func update_animation(input_axis):
 	if input_axis != 0:
 		animated_sprite_2d.flip_h = (input_axis < 0)
+		for sprite in character.sprites.get_children():
+			sprite.flip_h = (input_axis < 0)
 	if !attacking and !shooting and !is_hit:
 		if input_axis != 0:
 			animated_sprite_2d.flip_h = (input_axis < 0)
+			for sprite in character.sprites.get_children():
+				sprite.flip_h = (input_axis < 0)
 			animated_sprite_2d.play("run")
+			character.animation_player.play("walk")
 		else: 
 			animated_sprite_2d.play("idle")
+			character.animation_player.play("walk")
 		if not is_on_floor():
 			animated_sprite_2d.play("jump")
+			character.animation_player.play("climb")
 
 func _on_animated_sprite_2d_animation_finished():
 	if animated_sprite_2d.get_animation() == "final_hit":

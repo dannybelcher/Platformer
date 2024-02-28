@@ -1,19 +1,22 @@
 extends CharacterBody2D
 class_name Character
 
-@onready var back = $Back
-@onready var body = $Body
-@onready var armor = $Armor
-@onready var head = $Head
-@onready var ears = $Ears
-@onready var mask = $Mask
-@onready var eyes = $Eyes
-@onready var hair = $Hair
-@onready var helmet = $Helmet
-@onready var arms = $Arms
-@onready var bracers = $Bracers
-@onready var shield = $Shield
-@onready var weapon = $Weapon
+@onready var shield = $sprites/Shield
+@onready var back = $sprites/Back
+@onready var body = $sprites/Body
+@onready var armor = $sprites/Armor
+@onready var head = $sprites/Head
+@onready var ears = $sprites/Ears
+@onready var mask = $sprites/Mask
+@onready var hair = $sprites/Hair
+@onready var eyes = $sprites/Eyes
+@onready var helmet = $sprites/Helmet
+@onready var arms = $sprites/Arms
+@onready var bracers = $sprites/Bracers
+@onready var weapon = $sprites/Weapon
+@onready var sprites = $sprites
+@onready var animation_player = $AnimationPlayer
+
 
 @export_enum(
 "DarkElf",
