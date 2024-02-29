@@ -218,7 +218,7 @@ movement_data = ExtResource("2_mxc8t")
 inventory = ExtResource("3_rhy4q")
 
 [node name="Character" parent="." instance=ExtResource("4_kltde")]
-character_type = "Merman"
+hair_type = "res://character sprites/Hair/Hair1.png"
 armor_type = "res://character sprites/Armor/MonkRobe.png"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
