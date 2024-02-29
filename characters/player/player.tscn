@@ -193,7 +193,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cpgg8"]
-size = Vector2(14, 14)
+size = Vector2(10, 16)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nxscp"]
 radius = 8.24621
@@ -215,8 +215,11 @@ movement_data = ExtResource("2_mxc8t")
 inventory = ExtResource("3_rhy4q")
 
 [node name="Character" parent="." instance=ExtResource("4_kltde")]
-hair_type = "res://character sprites/Hair/Hair1.png"
-armor_type = "res://character sprites/Armor/FarmerClothes.png"
+character_type = "Skeleton"
+armor_type = "res://character sprites/Armor/NecromancerRobe.png"
+helmet_type = "res://character sprites/Helmet/NecromancerHood.png"
+bracers_type = "res://character sprites/Bracers/NecromancerRobe.png"
+weapon_type = "res://character sprites/Weapon/NecromancerStaff.png"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 visible = false
@@ -229,7 +232,7 @@ frame = 2
 frame_progress = 1.0
 
 [node name="WorldHitbox" type="CollisionShape2D" parent="."]
-position = Vector2(0, -7)
+position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cpgg8")
 
 [node name="DamageHitbox" type="Area2D" parent="."]

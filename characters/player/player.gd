@@ -18,6 +18,7 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var is_interacting = false
 
 const secondary_jump_power = 0.8
+const crawl_modifier = 0.45
 var current_state = state.idle
 	
 func _physics_process(delta):
@@ -62,8 +63,13 @@ func apply_air_resistance(x_axis, delta):
 		velocity.x = move_toward(velocity.x, 0, movement_data.air_resistance * delta)
 			
 func apply_acceleration(x_axis, delta):
+	var speed = 0
+	if current_state == state.crawl:
+		speed = movement_data.speed * crawl_modifier
+	else: 
+		speed = movement_data.speed
 	if x_axis != 0:
-		velocity.x = move_toward(velocity.x, movement_data.speed * x_axis, movement_data.acceleration * delta)
+		velocity.x = move_toward(velocity.x, speed * x_axis, movement_data.acceleration * delta)
 
 func apply_air_acceleration(x_axis, delta):
 	if x_axis == 0:
