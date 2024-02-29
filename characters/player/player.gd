@@ -1,7 +1,7 @@
 class_name Player extends CharacterBody2D
 
 enum state{ 
-	walk, idle, jump, crawl, crouch, melee, range, magic, hit, die, climb
+	walk, idle, jump, crawl, crouch, melee, range, magic, hit, die, climb, crouch_idle, climb_idle
 }
 
 @export var movement_data : PlayerMovementData
@@ -104,7 +104,7 @@ func update_animation(x_axis, y_axis):
 		else: 
 			if y_axis != 0:
 				if y_axis > 0 and current_state != state.crouch:
-					character.animation_player.play("crouch")
+					character.animation_player.play("crouch_idle")
 					current_state = state.crouch
 			else:
 				character.animation_player.play("idle")

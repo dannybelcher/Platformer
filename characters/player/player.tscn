@@ -217,7 +217,6 @@ inventory = ExtResource("3_rhy4q")
 [node name="Character" parent="." instance=ExtResource("4_kltde")]
 hair_type = "res://character sprites/Hair/Hair1.png"
 armor_type = "res://character sprites/Armor/FarmerClothes.png"
-weapon_type = "res://character sprites/Weapon/Dagger.png"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 visible = false
