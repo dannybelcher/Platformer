@@ -1,7 +1,7 @@
 class_name Player extends CharacterBody2D
 
 enum state{ 
-	walk, idle, jump, crawl, crouch, melee, range, magic, hit, die, climb, crouch_idle, climb_idle
+	walk, idle, jump, crawl, crouch, melee, range, magic, hit, die, climb, crouch_idle, climb_idle, swim, swim_idle
 }
 
 @export var movement_data : PlayerMovementData
@@ -18,7 +18,7 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var is_interacting = false
 
 const secondary_jump_power = 0.8
-const crawl_modifier = 0.45
+
 var current_state = state.idle
 	
 func _physics_process(delta):
@@ -44,15 +44,22 @@ func _physics_process(delta):
 ###########################################
 func apply_gravity(delta):
 	if not is_on_floor():
-		velocity.y += gravity * delta * movement_data.gravity_scale
+		if current_state == state.swim_idle or current_state == state.swim:
+			velocity.y = clampf(velocity.y + (gravity * delta * movement_data.gravity_scale * .15), -movement_data.swim_speed, movement_data.swim_speed)
+		else:
+			velocity.y += gravity * delta * movement_data.gravity_scale
 		
 func handle_jump():
-	if is_on_floor() or coyote_jump_timer.time_left > 0.0:
+	if current_state == state.swim_idle or current_state == state.swim:
 		if Input.is_action_just_pressed("jump"):
-			velocity.y = movement_data.jump_velocity
-	if not is_on_floor(): 
-		if Input.is_action_just_released("jump") and velocity.y < movement_data.jump_velocity / movement_data.jump_velocity_modifier:
-			velocity.y = movement_data.jump_velocity / movement_data.jump_velocity_modifier
+			velocity.y = movement_data.swim_jump_velocity
+	else:
+		if is_on_floor() or coyote_jump_timer.time_left > 0.0:
+			if Input.is_action_just_pressed("jump"):
+				velocity.y = movement_data.jump_velocity
+		if not is_on_floor(): 
+			if Input.is_action_just_released("jump") and velocity.y < movement_data.jump_velocity / movement_data.jump_velocity_modifier:
+				velocity.y = movement_data.jump_velocity / movement_data.jump_velocity_modifier
 		 
 func apply_friction(x_axis, delta):
 	if x_axis == 0 and is_on_floor():
@@ -65,7 +72,7 @@ func apply_air_resistance(x_axis, delta):
 func apply_acceleration(x_axis, delta):
 	var speed = 0
 	if current_state == state.crawl:
-		speed = movement_data.speed * crawl_modifier
+		speed = movement_data.speed * movement_data.crawl_modifier
 	else: 
 		speed = movement_data.speed
 	if x_axis != 0:
@@ -97,25 +104,40 @@ func interact():
 #ANIMATION
 ###########################################
 func update_animation(x_axis, y_axis):
-	if is_on_floor():
-		if x_axis != 0:
-			for sprite in character.sprites.get_children():
-				sprite.flip_h = (x_axis < 0)
-			if y_axis > 0:
-				character.animation_player.play("crawl")
-				current_state = state.crawl
-			else:
-				character.animation_player.play("walk")
-				current_state = state.walk
+	if x_axis != 0:
+		for sprite in character.sprites.get_children():
+			sprite.flip_h = (x_axis < 0)
+	
+	if current_state == state.swim_idle or current_state == state.swim:
+		if x_axis != 0 or velocity.y < 0:
+			character.animation_player.play("crawl")
+			current_state = state.swim
 		else: 
-			if y_axis != 0:
-				if y_axis > 0 and current_state != state.crouch:
-					character.animation_player.play("crouch_idle")
-					current_state = state.crouch
-			else:
-				character.animation_player.play("idle")
-				current_state = state.idle
-	if not is_on_floor() and current_state != state.jump:
-		character.animation_player.play("jump")
-		current_state = state.jump
+			character.animation_player.play("crouch_idle")
+			current_state = state.swim_idle
+	else:
+		if is_on_floor():
+			if x_axis != 0:
+				if y_axis > 0:
+					character.animation_player.play("crawl")
+					current_state = state.crawl
+				else:
+					character.animation_player.play("walk")
+					current_state = state.walk
+			else: 
+				if y_axis != 0:
+					if y_axis > 0 and current_state != state.crouch:
+						character.animation_player.play("crouch_idle")
+						current_state = state.crouch
+				else:
+					character.animation_player.play("idle")
+					current_state = state.idle
+		if not is_on_floor() and current_state != state.jump:
+			character.animation_player.play("jump")
+			current_state = state.jump
 		
+func _on_water_hitbox_water_state_changed(in_water):
+	if in_water:
+		current_state = state.swim_idle
+	else:
+		current_state = state.idle

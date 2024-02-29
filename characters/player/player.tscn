@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://c8nuwpaxt2hge"]
+[gd_scene load_steps=49 format=3 uid="uid://c8nuwpaxt2hge"]
 
 [ext_resource type="Script" path="res://characters/player/player.gd" id="1_dnxp7"]
 [ext_resource type="Resource" uid="uid://c71lm5si61u4p" path="res://characters/player/resources/player movement/DefaultMovementData.tres" id="2_mxc8t"]
@@ -40,6 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://3fjxhx3pubvc" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/10-Run Sword/Run Sword 06.png" id="36_a0gsr"]
 [ext_resource type="PackedScene" uid="uid://dy5coabufdtyt" path="res://assets/UI/HeartBar/HeartBar.tscn" id="38_bv3rd"]
 [ext_resource type="PackedScene" uid="uid://doofhf8j0rcfy" path="res://assets/UI/MagicBar/MagicBar.tscn" id="39_2jca1"]
+[ext_resource type="PackedScene" uid="uid://c74veibggul3h" path="res://water_hitbox.tscn" id="39_c874k"]
 [ext_resource type="PackedScene" uid="uid://bjn8kb3rp3q4d" path="res://inventory/inventories/player/inventory_ui.tscn" id="41_wiasg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_f0jey"]
@@ -193,7 +194,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cpgg8"]
-size = Vector2(10, 16)
+size = Vector2(10, 15)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nxscp"]
 radius = 8.24621
@@ -203,6 +204,8 @@ radius = 8.24621
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uacge"]
 radius = 6.0
 height = 20.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5h1wm"]
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
@@ -215,11 +218,8 @@ movement_data = ExtResource("2_mxc8t")
 inventory = ExtResource("3_rhy4q")
 
 [node name="Character" parent="." instance=ExtResource("4_kltde")]
-character_type = "Skeleton"
-armor_type = "res://character sprites/Armor/NecromancerRobe.png"
-helmet_type = "res://character sprites/Helmet/NecromancerHood.png"
-bracers_type = "res://character sprites/Bracers/NecromancerRobe.png"
-weapon_type = "res://character sprites/Weapon/NecromancerStaff.png"
+character_type = "Merman"
+armor_type = "res://character sprites/Armor/MonkRobe.png"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 visible = false
@@ -232,7 +232,7 @@ frame = 2
 frame_progress = 1.0
 
 [node name="WorldHitbox" type="CollisionShape2D" parent="."]
-position = Vector2(0, -8)
+position = Vector2(0, -7.5)
 shape = SubResource("RectangleShape2D_cpgg8")
 
 [node name="DamageHitbox" type="Area2D" parent="."]
@@ -260,6 +260,12 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHitbox"]
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_uacge")
+
+[node name="WaterHitbox" parent="." instance=ExtResource("39_c874k")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaterHitbox"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_5h1wm")
 
 [node name="CoyoteJumpTimer" type="Timer" parent="."]
 wait_time = 0.15
@@ -311,3 +317,4 @@ offset_bottom = 144.0
 [connection signal="area_entered" from="InteractionHitbox" to="." method="_on_interaction_detector_area_entered"]
 [connection signal="area_exited" from="InteractionHitbox" to="." method="_on_interaction_detector_area_exited"]
 [connection signal="area_entered" from="WeaponHitbox" to="." method="_on_weapon_hitbox_area_entered"]
+[connection signal="water_state_changed" from="WaterHitbox" to="." method="_on_water_hitbox_water_state_changed"]

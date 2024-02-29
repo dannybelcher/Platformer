@@ -9,3 +9,6 @@ extends Resource
 @export var gravity_scale = 1.0
 @export var air_resistance = 200
 @export var air_acceleration = 400
+@export var crawl_modifier = 0.45
+@export var swim_speed = 75
+@export var swim_jump_velocity = -150
