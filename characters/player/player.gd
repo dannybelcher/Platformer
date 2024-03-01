@@ -13,6 +13,7 @@ enum state{
 @onready var weapon_hitbox = $WeaponHitbox
 @onready var all_interactions = []
 @onready var character = $Character
+@onready var stamina_timer = $WaterHitbox/StaminaTimer
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var is_interacting = false
@@ -139,5 +140,18 @@ func update_animation(x_axis, y_axis):
 func _on_water_hitbox_water_state_changed(in_water):
 	if in_water:
 		current_state = state.swim_idle
+		stamina_timer.start()
 	else:
 		current_state = state.idle
+
+
+func _on_stamina_timer_timeout():
+	if current_state == state.swim_idle or current_state == state.swim:
+		if PlayerStats.current_stamina > 0: 
+			PlayerStats.add("stamina", -0.25)
+		else: 
+			PlayerStats.add("health", -1.0)
+	else:
+		PlayerStats.add("stamina", 0.25)
+	
+	stamina_timer.start()

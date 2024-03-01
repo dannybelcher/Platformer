@@ -12,3 +12,6 @@ jump_velocity_modifier = 4
 gravity_scale = 1.0
 air_resistance = 200
 air_acceleration = 400
+crawl_modifier = 0.45
+swim_speed = 75
+swim_jump_velocity = -150

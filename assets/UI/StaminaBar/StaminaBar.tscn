@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0kndvurwev0t"]
+
+[ext_resource type="Script" path="res://assets/UI/StaminaBar/StaminaBar.gd" id="1_hjbhh"]
+[ext_resource type="Texture2D" uid="uid://bso2b0fyo7lgk" path="res://assets/UI/StaminaBar/sprites/stamina.png" id="2_x8dcs"]
+
+[node name="StaminaBar" type="Control" node_paths=PackedStringArray("staminas")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hjbhh")
+staminas = NodePath("Stamina")
+
+[node name="Node2D" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Stamina" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_x8dcs")
+hframes = 5
