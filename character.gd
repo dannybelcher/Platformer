@@ -1,6 +1,9 @@
 extends Node2D
 class_name Character
 
+signal animation_finished(anim: String)
+signal animation_started(anim: String)
+
 @onready var shield = $sprites/Shield
 @onready var back = $sprites/Back
 @onready var body = $sprites/Body
@@ -16,7 +19,11 @@ class_name Character
 @onready var weapon = $sprites/Weapon
 @onready var sprites = $sprites
 @onready var animation_player = $AnimationPlayer
-
+@onready var attack_animation_player = $AttackAnimationPlayer
+@onready var attack_sprites = $AttackSprites
+@onready var a_weapon = $AttackSprites/Weapon
+@onready var a_arms = $AttackSprites/Arms
+@onready var a_bracers = $AttackSprites/Bracers
 
 @export_enum(
 "DarkElf",
@@ -311,6 +318,7 @@ func set_character_type(t):
 	eyes.texture = load("res://character sprites/eyes/" + t + ".png")
 	head.texture = load("res://character sprites/head/" + t + ".png")
 	arms.texture = load("res://character sprites/arms/" + t + ".png")
+	a_arms.texture = load("res://character sprites/arms/" + t + ".png")
 
 func set_hair_type(t):
 	hair.texture = load(t)
@@ -324,7 +332,50 @@ func set_helmet_type(t):
 	helmet.texture = load(t)
 func set_bracers_type(t):
 	bracers.texture = load(t)
+	a_bracers.texture = load(t)
 func set_shield_type(t):
 	shield.texture = load(t)
 func set_weapon_type(t):
 	weapon.texture = load(t)
+	a_weapon.texture = load(t)
+
+
+func _on_attack_animation_player_animation_finished(anim_name):
+	if anim_name.contains("attack"):
+		if weapon: weapon.visible = true
+		if arms: arms.visible = true
+		if bracers: bracers.visible = true
+		
+		if a_weapon: a_weapon.visible = false
+		if a_arms: a_arms.visible = false
+		if a_bracers: a_bracers.visible = false
+
+func _on_animation_player_animation_finished(anim_name):
+	if anim_name.contains("attack"):
+		if weapon: weapon.visible = true
+		if arms: arms.visible = true
+		if bracers: bracers.visible = true
+		
+		if a_weapon: a_weapon.visible = false
+		if a_arms: a_arms.visible = false
+		if a_bracers: a_bracers.visible = false
+
+func _on_attack_animation_player_animation_started(anim_name):
+	if anim_name.contains("attack"):
+		if weapon: weapon.visible = false
+		if arms: arms.visible = false
+		if bracers: bracers.visible = false
+		
+		if a_weapon: a_weapon.visible = true
+		if a_arms: a_arms.visible = true
+		if a_bracers: a_bracers.visible = true
+
+func _on_animation_player_animation_started(anim_name):
+	if anim_name.contains("attack"):
+		if weapon: weapon.visible = false
+		if arms: arms.visible = false
+		if bracers: bracers.visible = false
+		
+		if a_weapon: a_weapon.visible = true
+		if a_arms: a_arms.visible = true
+		if a_bracers: a_bracers.visible = true

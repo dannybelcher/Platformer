@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://doxfkydld6hdh" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 01.png" id="3_p82l6"]
 [ext_resource type="Resource" uid="uid://c8iwnwd81tjto" path="res://inventory/inventories/player/PlayerInventory.tres" id="3_rhy4q"]
 [ext_resource type="Texture2D" uid="uid://c2qb1juqxm21d" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 02.png" id="4_dgvst"]
-[ext_resource type="PackedScene" uid="uid://h2va1xl1ur5f" path="res://character.tscn" id="4_kltde"]
+[ext_resource type="PackedScene" uid="uid://wpisjjed5nlb" path="res://character.tscn" id="4_kltde"]
 [ext_resource type="Texture2D" uid="uid://ck6jtumwq61jv" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 03.png" id="5_dibcn"]
 [ext_resource type="Texture2D" uid="uid://48b5bl1g8wer" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 04.png" id="6_qt7ui"]
 [ext_resource type="Texture2D" uid="uid://dc67e4ljetw1d" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/14-Hit Sword/Hit Sword 01.png" id="7_wqnh2"]
@@ -40,7 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://3fjxhx3pubvc" path="res://characters/player/sprites/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose with Sword/10-Run Sword/Run Sword 06.png" id="36_a0gsr"]
 [ext_resource type="PackedScene" uid="uid://dy5coabufdtyt" path="res://assets/UI/HeartBar/HeartBar.tscn" id="38_bv3rd"]
 [ext_resource type="PackedScene" uid="uid://doofhf8j0rcfy" path="res://assets/UI/MagicBar/MagicBar.tscn" id="39_2jca1"]
-[ext_resource type="PackedScene" uid="uid://c74veibggul3h" path="res://water_hitbox.tscn" id="39_c874k"]
+[ext_resource type="PackedScene" path="res://water_hitbox.tscn" id="39_c874k"]
 [ext_resource type="PackedScene" uid="uid://bjn8kb3rp3q4d" path="res://inventory/inventories/player/inventory_ui.tscn" id="41_wiasg"]
 [ext_resource type="PackedScene" uid="uid://d0kndvurwev0t" path="res://assets/UI/StaminaBar/StaminaBar.tscn" id="43_asmks"]
 
@@ -219,10 +219,9 @@ movement_data = ExtResource("2_mxc8t")
 inventory = ExtResource("3_rhy4q")
 
 [node name="Character" parent="." instance=ExtResource("4_kltde")]
-armor_type = "res://character sprites/Armor/NinjaTunic.png"
-helmet_type = "res://character sprites/Helmet/NinjaMask.png"
-bracers_type = "res://character sprites/Bracers/NinjaTunic.png"
-weapon_type = "res://character sprites/Weapon/Katana.png"
+hair_type = "res://character sprites/Hair/Hair5.png"
+armor_type = "res://character sprites/Armor/CaptainArmor.png"
+weapon_type = "res://character sprites/Weapon/Dagger.png"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 visible = false
@@ -327,6 +326,8 @@ offset_top = 144.0
 offset_right = -200.0
 offset_bottom = 144.0
 
+[connection signal="animation_finished" from="Character" to="." method="_on_character_animation_finished"]
+[connection signal="animation_started" from="Character" to="." method="_on_character_animation_started"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
 [connection signal="sprite_frames_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_sprite_frames_changed"]

@@ -26,6 +26,8 @@ func _physics_process(delta):
 	if(not is_interacting):
 		if Input.is_action_just_pressed("interact"):
 			interact()
+		if Input.is_action_just_pressed("meleeAttack"):
+			character.attack_animation_player.play("attack_jab")
 		apply_gravity(delta)
 		handle_jump()
 		var x_axis = Input.get_axis("move_left", "move_right")
@@ -108,6 +110,8 @@ func update_animation(x_axis, y_axis):
 	if x_axis != 0:
 		for sprite in character.sprites.get_children():
 			sprite.flip_h = (x_axis < 0)
+		for sprite in character.attack_sprites.get_children():
+			sprite.flip_h = (x_axis < 0)
 	
 	if current_state == state.swim_idle or current_state == state.swim:
 		if x_axis != 0 or velocity.y < 0:
@@ -155,3 +159,5 @@ func _on_stamina_timer_timeout():
 		PlayerStats.add("stamina", 0.25)
 	
 	stamina_timer.start()
+	
+	
